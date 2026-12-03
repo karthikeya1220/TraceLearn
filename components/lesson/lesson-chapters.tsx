@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { Play } from "lucide-react";
 import posthog from "posthog-js";
-import { formatDuration } from "@/lib/format";
+import { formatTimestamp } from "@/lib/format";
 import { lessonHref } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
 export interface ChapterItem {
   _key: string;
@@ -25,17 +26,16 @@ export function LessonChapters({
 }: LessonChaptersProps) {
   if (chapters.length === 0) {
     return (
-      <div className="rounded-md border border-neutral-200 bg-surface p-6 text-center text-neutral-500">
+      <div className="rounded-md border border-neutral-200 bg-surface p-6 text-center text-body text-neutral-500">
         No chapter markers available for this lesson video.
       </div>
     );
   }
 
   return (
-    <ul className="flex flex-col divide-y divide-neutral-200 border border-neutral-900 bg-surface shadow-xs">
+    <ul className="divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-surface">
       {chapters.map((chapter, index) => {
         const seconds = chapter.startSeconds ?? 0;
-        const timeFormatted = formatDuration(seconds) ?? "0:00";
         const isActive =
           currentStartSeconds >= seconds &&
           (index === chapters.length - 1 ||
@@ -52,21 +52,27 @@ export function LessonChapters({
                   start_seconds: seconds,
                 });
               }}
-              className={`flex items-center justify-between gap-4 p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
-                isActive ? "bg-primary-50/60" : ""
-              }`}
+              className={cn(
+                "flex items-center justify-between gap-4 px-4 py-3 transition-colors duration-150 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset",
+                isActive && "border-l-2 border-l-primary-500 bg-neutral-50",
+              )}
             >
-              <div className="flex items-center gap-4">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-neutral-900 bg-surface text-primary-500">
-                  <Play className="size-3 fill-current" aria-hidden />
-                </span>
-                <span className="text-[15px] font-medium text-neutral-900">
+              <span className="flex min-w-0 items-center gap-3">
+                <Play
+                  className={cn(
+                    "size-3.5 shrink-0",
+                    isActive ? "fill-current text-primary-500" : "text-neutral-400",
+                  )}
+                  strokeWidth={1.5}
+                  aria-hidden
+                />
+                <span className="truncate text-[14px] leading-5 text-neutral-900">
                   {chapter.label ?? `Chapter ${index + 1}`}
                 </span>
-              </div>
+              </span>
 
-              <span className="rounded-xs border border-neutral-300 bg-neutral-100 px-2 py-0.5 font-mono text-[12px] font-semibold text-neutral-700">
-                {timeFormatted}
+              <span className="shrink-0 text-[12px] leading-4 tabular-nums text-neutral-500">
+                {formatTimestamp(seconds)}
               </span>
             </Link>
           </li>

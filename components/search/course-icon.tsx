@@ -11,7 +11,10 @@ interface CourseIconProps {
 
 /** The small square course tile shown beside the course name on every search result. */
 export function CourseIcon({ iconRef, courseTitle, className }: CourseIconProps) {
-  const classes = cn("size-6 shrink-0 overflow-hidden rounded-none", className);
+  const classes = cn(
+    "size-5 shrink-0 overflow-hidden rounded-xs border border-neutral-200",
+    className,
+  );
 
   if (!iconRef) {
     return (
@@ -19,7 +22,7 @@ export function CourseIcon({ iconRef, courseTitle, className }: CourseIconProps)
         aria-hidden
         className={cn(
           classes,
-          "flex items-center justify-center bg-neutral-900 text-[13px] leading-none font-extrabold text-white [font-stretch:112%]",
+          "flex items-center justify-center bg-neutral-900 text-[10px] leading-none font-medium text-white",
         )}
       >
         {courseTitle.charAt(0)}
@@ -29,10 +32,10 @@ export function CourseIcon({ iconRef, courseTitle, className }: CourseIconProps)
 
   return (
     <Image
-      src={urlFor(iconRef).width(96).height(96).fit("crop").url()}
+      src={urlFor(iconRef).width(48).height(48).fit("crop").url()}
       alt=""
-      width={48}
-      height={48}
+      width={40}
+      height={40}
       className={cn(classes, "object-cover")}
     />
   );

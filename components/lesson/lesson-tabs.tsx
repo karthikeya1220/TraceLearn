@@ -19,7 +19,7 @@ interface LessonTabsProps {
 }
 
 /**
- * Lesson Content / Chapters / Transcript / Notes.
+ * Lesson content / chapters / transcript / notes.
  */
 export function LessonTabs({
   children,
@@ -38,7 +38,7 @@ export function LessonTabs({
   });
 
   const tabs: { id: TabId; label: string; count?: number }[] = [
-    { id: "content", label: "Lesson Content" },
+    { id: "content", label: "Lesson content" },
     ...(chapters.length > 0
       ? [{ id: "chapters" as TabId, label: "Chapters", count: chapters.length }]
       : []),
@@ -71,7 +71,7 @@ export function LessonTabs({
         role="tablist"
         aria-label="Lesson"
         onKeyDown={onKeyDown}
-        className="flex gap-8 border-b border-neutral-900"
+        className="flex gap-6 border-b border-neutral-200"
       >
         {tabs.map((tab) => {
           const isActive = tab.id === active;
@@ -89,15 +89,15 @@ export function LessonTabs({
               tabIndex={isActive ? 0 : -1}
               onClick={() => select(tab.id)}
               className={cn(
-                "-mb-px flex items-center gap-2 border-b-2 px-1 pb-3 text-[15px] leading-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
+                "-mb-px flex items-center gap-1.5 border-b transition-colors duration-150 px-0 pb-3 text-[14px] leading-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
                 isActive
-                  ? "border-primary-500 font-semibold text-primary-500"
+                  ? "border-primary-500 text-neutral-900"
                   : "border-transparent text-neutral-500 hover:text-neutral-900",
               )}
             >
               <span>{tab.label}</span>
               {tab.count !== undefined && (
-                <span className="rounded-full bg-neutral-200 px-2 py-0.5 text-[11px] font-semibold text-neutral-700">
+                <span className="text-[12px] leading-4 tabular-nums text-neutral-400">
                   {tab.count}
                 </span>
               )}
@@ -158,13 +158,13 @@ export function LessonTabs({
         tabIndex={0}
         className="pt-8"
       >
-        <div className="flex flex-col items-center gap-3 rounded-none border border-dashed border-neutral-900 px-6 py-14 text-center">
-          <NotebookPen className="size-6 text-neutral-300" strokeWidth={2} aria-hidden />
-          <p className="text-[15px] leading-6 font-semibold text-neutral-900">
+        <div className="flex flex-col items-start gap-2 rounded-lg border border-neutral-200 bg-surface px-6 py-10">
+          <NotebookPen className="size-5 text-neutral-400" strokeWidth={1.5} aria-hidden />
+          <p className="mt-2 text-[15px] leading-6 font-medium text-neutral-900">
             Your notes will live here
           </p>
-          <p className="max-w-80 text-[14px] leading-6 text-neutral-500">
-            Note taking is not available yet. Nothing you type would be saved, so the tab stays
+          <p className="max-w-md text-body text-neutral-600">
+            Note taking is not available yet. Nothing you type would be saved, so this tab stays
             read-only for now.
           </p>
         </div>

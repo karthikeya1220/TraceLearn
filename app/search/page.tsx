@@ -33,9 +33,9 @@ export default async function SearchPage({
       key={query}
       id="search-page-input"
       defaultValue={query}
-      label="Search your learning"
-      placeholder="Search anything..."
-      className="mx-auto mt-8 w-full max-w-181"
+      label="Search lessons"
+      placeholder="Search lessons"
+      className="mx-auto mt-8 w-full max-w-xl"
     />
   );
 
@@ -43,44 +43,44 @@ export default async function SearchPage({
     <PageFrame>
       <SiteHeader />
 
-      <main className="flex flex-1 flex-col px-6 pt-12 pb-16 sm:px-12 xl:px-18 xl:pb-20">
-        <div className="flex flex-col items-center text-center">
-          <p className="bg-neutral-900 px-3 py-1.5 text-[12px] leading-4 font-semibold tracking-[0.08em] text-white uppercase">
-            Search results
-          </p>
+      <main className="flex flex-1 flex-col px-6 pt-10 pb-16 sm:px-8">
+        <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col">
+          <div className="flex flex-col items-center text-center">
+            <p className="kicker">Search results</p>
 
-          <h1 className="mt-6 max-w-[22ch] text-display-2 text-neutral-900 sm:text-display-1">
-            {query ? (
-              <>
-                Results for <span className="text-primary-500">&ldquo;{query}&rdquo;</span>
-              </>
-            ) : (
-              <>Search your learning</>
+            <h1 className="mt-4 max-w-[24ch] text-display-2 text-neutral-900 sm:text-display-1">
+              {query ? (
+                <>
+                  Results for <span className="text-accent">&ldquo;{query}&rdquo;</span>
+                </>
+              ) : (
+                <>Search your learning</>
+              )}
+            </h1>
+
+            {!query && (
+              <p className="mt-4 max-w-lg text-body-lg text-neutral-600">
+                Ask in plain English and TraceLearn finds the exact lesson and moment.
+              </p>
             )}
-          </h1>
+          </div>
 
-          {!query && (
-            <p className="mt-4 text-body-lg text-neutral-500">
-              Ask in plain English and TraceLearn finds the exact lesson and moment.
-            </p>
+          {query ? (
+            // Keyed so a new query or sort remounts into the loading state rather than showing the
+            // previous results while the next search runs.
+            <SearchResults
+              key={`${query}|${sort}`}
+              query={query}
+              sort={sort}
+              searchField={searchField}
+            />
+          ) : (
+            <div className="flex flex-col items-center">
+              {searchField}
+              <SearchSuggestions variant="page" className="mt-6 justify-center" />
+            </div>
           )}
         </div>
-
-        {query ? (
-          // Keyed so a new query or sort remounts into the loading state rather than showing the
-          // previous results while the next search runs.
-          <SearchResults
-            key={`${query}|${sort}`}
-            query={query}
-            sort={sort}
-            searchField={searchField}
-          />
-        ) : (
-          <div className="flex flex-col items-center">
-            {searchField}
-            <SearchSuggestions variant="page" className="mt-6 justify-center" />
-          </div>
-        )}
       </main>
     </PageFrame>
   );

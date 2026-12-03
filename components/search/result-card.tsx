@@ -62,28 +62,30 @@ export function ResultCard({
           start_seconds: result.kind === "video" ? result.startSeconds : null,
         })
       }
-      className="group flex flex-col gap-4 rounded-none border border-neutral-900 bg-surface p-4 transition-colors hover:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:flex-row sm:gap-6"
+      className="group flex flex-col gap-4 rounded-lg border border-neutral-200 bg-surface p-4 transition-[border-color,background-color] duration-150 hover:border-primary-300 hover:bg-primary-50/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:flex-row sm:gap-6"
     >
-      <div className="w-full shrink-0 sm:w-69">{media}</div>
+      <div className="w-full shrink-0 sm:w-65">{media}</div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2 sm:py-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 sm:py-0.5">
         <div className="flex items-start justify-between gap-4">
           <span className="flex min-w-0 items-center gap-2">
             <CourseIcon iconRef={courseIconRef} courseTitle={courseTitle} />
-            <span className="truncate text-body text-neutral-700">{courseTitle}</span>
+            <span className="truncate text-[13px] leading-5 text-neutral-600">{courseTitle}</span>
           </span>
           <Badge variant={badge.variant}>{badge.label}</Badge>
         </div>
 
-        <h2 className="text-[19px] leading-7 font-semibold text-neutral-900">{title}</h2>
+        <h2 className="text-[17px] leading-6 font-medium text-neutral-900 transition-colors duration-150 group-hover:text-primary-600">
+          {title}
+        </h2>
 
-        <p className="text-body leading-6 text-neutral-500">{description}</p>
+        <p className="text-body leading-6 text-neutral-600">{description}</p>
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2">
-          <span className="flex min-w-0 flex-wrap items-center gap-2 text-body text-neutral-500">
+          <span className="flex min-w-0 flex-wrap items-center gap-2 text-[12px] leading-4 text-neutral-500">
             {meta}
           </span>
-          <span className="inline-flex shrink-0 items-center gap-2 text-body font-semibold tabular-nums text-primary-500 transition-colors group-hover:text-primary-600">
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[13px] leading-5 font-medium tabular-nums text-primary-500 transition-colors duration-150 group-hover:text-primary-600">
             {action}
           </span>
         </div>

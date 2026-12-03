@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 import { searchHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export const SUGGESTED_SEARCHES = [
   "Server Actions",
-  "Data Fetching and Caching",
-  "Zustand State Management",
-  "App Router Routing",
-  "Tailwind Architecture",
+  "Data fetching and caching",
+  "State management",
+  "Routing and layouts",
+  "Styling architecture",
 ];
 
 interface SearchSuggestionsProps {
@@ -20,32 +19,24 @@ export function SearchSuggestions({ variant = "hero", className }: SearchSuggest
   const isHero = variant === "hero";
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
-      <span
-        className={cn(
-          "flex items-center gap-1.5 text-[12px] font-semibold tracking-wider uppercase",
-          isHero ? "text-white/80" : "text-neutral-500",
-        )}
-      >
-        <Sparkles className="size-3.5" aria-hidden />
-        Try searching:
+    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2", className)}>
+      <span className={cn("text-[13px] leading-5", isHero ? "text-white/80" : "text-neutral-500")}>
+        Try
       </span>
-      <div className="flex flex-wrap gap-2">
-        {SUGGESTED_SEARCHES.map((query) => (
-          <Link
-            key={query}
-            href={searchHref(query)}
-            className={cn(
-              "rounded-full px-3 py-1 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-              isHero
-                ? "border border-white/20 bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white"
-                : "border border-neutral-300 bg-surface text-neutral-800 shadow-2xs hover:border-neutral-900 hover:bg-neutral-50 focus-visible:ring-primary-500",
-            )}
-          >
-            {query}
-          </Link>
-        ))}
-      </div>
+      {SUGGESTED_SEARCHES.map((query) => (
+        <Link
+          key={query}
+          href={searchHref(query)}
+          className={cn(
+            "rounded-xs text-[13px] leading-5 underline underline-offset-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+            isHero
+              ? "text-white/90 decoration-white/40 hover:text-white focus-visible:ring-white"
+              : "text-neutral-700 decoration-neutral-300 hover:text-primary-600 hover:decoration-primary-300 focus-visible:ring-primary-500",
+          )}
+        >
+          {query}
+        </Link>
+      ))}
     </div>
   );
 }

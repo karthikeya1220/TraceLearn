@@ -23,7 +23,7 @@ interface SearchFormProps {
 export function SearchForm({
   id = "search",
   defaultValue,
-  placeholder = "Search anything...",
+  placeholder = "Search lessons",
   label = "Search",
   size = "md",
   className,

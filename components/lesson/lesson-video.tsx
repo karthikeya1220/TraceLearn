@@ -84,7 +84,7 @@ export function LessonVideo({
   };
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-none border border-neutral-900 bg-neutral-900">
+    <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-neutral-200 bg-neutral-900">
       {isPlaying && video ? (
         <iframe
           key={`${video.provider}-${video.id}-${startSeconds}`}
@@ -103,9 +103,9 @@ export function LessonVideo({
               src={posterUrl}
               alt={posterAlt}
               fill
-              sizes="(max-width: 1024px) 100vw, 610px"
+              sizes="(max-width: 1024px) 100vw, 720px"
               priority
-              className="object-cover opacity-80"
+              className="object-cover opacity-85"
             />
           )}
 
@@ -115,8 +115,8 @@ export function LessonVideo({
               onClick={play}
               className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset"
             >
-              <span className="flex size-16 items-center justify-center rounded-none bg-primary-500 text-white transition-transform hover:scale-105">
-                <Play className="size-7 translate-x-0.5 fill-current" strokeWidth={2} aria-hidden />
+              <span className="flex size-16 items-center justify-center rounded-md bg-primary-500 text-white transition-colors duration-150 hover:bg-primary-600">
+                <Play className="size-6 translate-x-0.5 fill-current" strokeWidth={1.5} aria-hidden />
               </span>
               <span className="sr-only">
                 Play {lessonTitle}
@@ -124,7 +124,7 @@ export function LessonVideo({
               </span>
             </button>
           ) : (
-            <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-[15px] leading-6 text-white/80">
+            <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-body text-white/80">
               This lesson&apos;s video is unavailable.
             </p>
           )}

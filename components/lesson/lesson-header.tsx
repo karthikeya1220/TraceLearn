@@ -1,7 +1,5 @@
 import { BarChart3, Clock, type LucideIcon, Users } from "lucide-react";
 import { LessonBookmarkButton } from "@/components/lesson/lesson-bookmark-button";
-import { LessonCompletionToggle } from "@/components/lesson/lesson-completion-toggle";
-import { Badge } from "@/components/ui/badge";
 import { formatCount, formatDuration, formatLevel } from "@/lib/format";
 
 interface LessonHeaderProps {
@@ -37,30 +35,27 @@ export function LessonHeader({
 
   return (
     <header>
-      {label && <Badge variant="video">Lesson {label}</Badge>}
-
-      <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
-        <h1 className="text-heading-1 text-neutral-900 sm:text-display-2 flex-1 min-w-[280px]">
-          {title}
-        </h1>
-        <div className="flex items-center gap-3 shrink-0">
-          <LessonCompletionToggle lessonSlug={lessonSlug} />
-          <LessonBookmarkButton lessonSlug={lessonSlug} />
-        </div>
-      </div>
-
-      {summary && (
-        <p className="mt-4 max-w-[52ch] text-body-lg text-neutral-700">{summary}</p>
+      {label && (
+        <p className="text-small tabular-nums text-primary-500">Lesson {label}</p>
       )}
 
+      <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
+        <h1 className="min-w-[280px] flex-1 text-heading-1 text-neutral-900 sm:text-display-1">
+          {title}
+        </h1>
+        <LessonBookmarkButton lessonSlug={lessonSlug} />
+      </div>
+
+      {summary && <p className="mt-4 max-w-[58ch] text-body-lg text-neutral-600">{summary}</p>}
+
       {meta.length > 0 && (
-        <ul className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <ul className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           {meta.map(({ icon: Icon, label: item }) => (
             <li
               key={item}
-              className="inline-flex items-center gap-2 text-[14px] leading-5 whitespace-nowrap tabular-nums text-neutral-700"
+              className="inline-flex items-center gap-1.5 text-[13px] leading-5 whitespace-nowrap tabular-nums text-neutral-600"
             >
-              <Icon className="size-4 shrink-0" strokeWidth={2} aria-hidden />
+              <Icon className="size-3.5 shrink-0 text-neutral-400" strokeWidth={1.5} aria-hidden />
               {item}
             </li>
           ))}

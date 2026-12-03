@@ -31,23 +31,23 @@ export function VideoResultCard({
       title={result.lessonTitle}
       description={result.reason}
       media={
-        <div className="relative aspect-video w-full overflow-hidden rounded-none border border-neutral-900 bg-neutral-900">
+        <div className="relative aspect-video w-full overflow-hidden rounded-md border border-neutral-200 bg-neutral-900">
           {result.thumbnailRef && (
             <Image
               src={urlFor(result.thumbnailRef).width(720).height(405).fit("crop").url()}
               alt=""
               fill
-              sizes="(min-width: 640px) 276px, 100vw"
-              className="object-cover"
+              sizes="(min-width: 640px) 260px, 100vw"
+              className="object-cover opacity-90"
             />
           )}
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex size-11 items-center justify-center rounded-none bg-white">
-              <Play className="size-5 translate-x-px fill-neutral-900 text-neutral-900" aria-hidden />
+            <span className="flex size-10 items-center justify-center rounded-sm bg-surface/95 text-neutral-900 transition-colors duration-150 group-hover:bg-primary-500 group-hover:text-white">
+              <Play className="size-4 translate-x-px fill-current" aria-hidden />
             </span>
           </span>
           {duration && (
-            <span className="absolute right-2.5 bottom-2.5 rounded-none bg-neutral-900 px-2 py-1 text-small font-semibold tabular-nums text-white">
+            <span className="absolute right-2 bottom-2 rounded-xs bg-neutral-900/90 px-1.5 py-0.5 text-[11px] leading-4 tabular-nums text-white">
               {duration}
             </span>
           )}
@@ -56,16 +56,18 @@ export function VideoResultCard({
       meta={
         <>
           <span className="inline-flex items-center gap-1.5">
-            <FileText className="size-4 shrink-0 text-neutral-500" strokeWidth={2} aria-hidden />
+            <FileText className="size-3.5 shrink-0 text-neutral-400" strokeWidth={1.5} aria-hidden />
             Lesson <span className="tabular-nums">{result.label}</span>
           </span>
           {result.moduleTitle && (
             <>
-              <span aria-hidden>·</span>
+              <span aria-hidden className="text-neutral-300">
+                ·
+              </span>
               <span className="inline-flex min-w-0 items-center gap-1.5">
                 <FolderClosed
-                  className="size-4 shrink-0 text-neutral-500"
-                  strokeWidth={2}
+                  className="size-3.5 shrink-0 text-neutral-400"
+                  strokeWidth={1.5}
                   aria-hidden
                 />
                 <span className="truncate">{result.moduleTitle}</span>
@@ -74,10 +76,12 @@ export function VideoResultCard({
           )}
           {result.momentLabel && (
             <>
-              <span aria-hidden>·</span>
+              <span aria-hidden className="text-neutral-300">
+                ·
+              </span>
               <span className="inline-flex min-w-0 items-center gap-1.5 text-neutral-700">
-                <CirclePlay className="size-3.5 shrink-0 text-primary-500" strokeWidth={2} aria-hidden />
-                <span className="truncate font-medium">{result.momentLabel}</span>
+                <CirclePlay className="size-3.5 shrink-0 text-primary-500" strokeWidth={1.5} aria-hidden />
+                <span className="truncate">{result.momentLabel}</span>
               </span>
             </>
           )}
@@ -85,9 +89,8 @@ export function VideoResultCard({
       }
       action={
         <>
-          <CirclePlay className="size-4.5 shrink-0" strokeWidth={2} aria-hidden />
           Watch from {startLabel}
-          <ChevronRight className="size-4 shrink-0" strokeWidth={2} aria-hidden />
+          <ChevronRight className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
         </>
       }
     />

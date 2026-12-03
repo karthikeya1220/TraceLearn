@@ -30,9 +30,9 @@ function analyticsIdentity() {
 
 /** §11's sort control. `relevance` is the model's own ranking and stays the default. */
 const SORT_OPTIONS: { value: SearchSort; label: string }[] = [
-  { value: "relevance", label: "Most Relevant" },
+  { value: "relevance", label: "Most relevant" },
   { value: "newest", label: "Newest" },
-  { value: "duration", label: "Shortest First" },
+  { value: "duration", label: "Shortest first" },
 ];
 
 interface SearchResultsProps {
@@ -105,14 +105,13 @@ export function SearchResults({ query, sort, searchField }: SearchResultsProps) 
   if (state.status === "error") {
     return (
       <>
-        <p className="mt-4 text-center text-body-lg text-neutral-500">
+        <p className="mt-4 text-center text-body-lg text-neutral-600">
           Search is unavailable right now. Please try again.
         </p>
         {searchField}
         <div className="mt-10 flex justify-center">
           <Button
             variant="secondary"
-            size="lg"
             onClick={() => {
               setState({ status: "loading" });
               setAttempt((value) => value + 1);
@@ -128,9 +127,9 @@ export function SearchResults({ query, sort, searchField }: SearchResultsProps) 
   if (state.status === "loading") {
     return (
       <>
-        <p className="mt-4 text-center text-body-lg text-neutral-500">Searching&hellip;</p>
+        <p className="mt-4 text-center text-body-lg text-neutral-600">Searching&hellip;</p>
         {searchField}
-        <div className="mt-10 flex flex-col gap-4" aria-busy>
+        <div className="mt-10 flex flex-col gap-3" aria-busy>
           {[0, 1, 2].map((index) => (
             <ResultSkeleton key={index} />
           ))}
@@ -143,15 +142,15 @@ export function SearchResults({ query, sort, searchField }: SearchResultsProps) 
 
   return (
     <>
-      <p className="mt-4 text-center text-body-lg tabular-nums text-neutral-500">
+      <p className="mt-4 text-center text-body-lg tabular-nums text-neutral-600">
         Found {pluralize(response.count, "result")} across{" "}
         {pluralize(response.courseCount, "course")}
       </p>
 
       {searchField}
 
-      <div className="mt-9 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-[15px] leading-6 font-semibold tabular-nums text-neutral-900">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-3">
+        <p className="text-[13px] leading-5 tabular-nums text-neutral-600">
           {pluralize(response.count, "result")}
         </p>
         <Select
@@ -160,11 +159,11 @@ export function SearchResults({ query, sort, searchField }: SearchResultsProps) 
           value={sort}
           onChange={(event) => onSortChange(event.target.value)}
           options={SORT_OPTIONS}
-          className="w-full sm:w-41"
+          className="w-full sm:w-44"
         />
       </div>
 
-      <div className="mt-4 flex flex-col gap-4">
+      <div className="mt-4 flex flex-col gap-3">
         {response.results.map((result, index) => {
           // The position the learner saw, which is not the model's rank once a sort is applied.
           const context = {
@@ -190,11 +189,11 @@ export function SearchResults({ query, sort, searchField }: SearchResultsProps) 
 /** Matches the card silhouette so the list does not jump when results arrive. */
 function ResultSkeleton() {
   return (
-    <div className="flex animate-pulse flex-col gap-4 rounded-none border border-neutral-900 bg-surface p-4 sm:flex-row sm:gap-6">
-      <div className="aspect-video w-full shrink-0 rounded-md bg-neutral-100 sm:w-69" />
+    <div className="flex flex-col gap-4 rounded-lg border border-neutral-200 bg-surface p-4 sm:flex-row sm:gap-6">
+      <div className="aspect-video w-full shrink-0 rounded-md bg-neutral-100 sm:w-65" />
       <div className="flex flex-1 flex-col gap-3 py-1">
-        <div className="h-5 w-40 rounded-xs bg-neutral-100" />
-        <div className="h-6 w-3/5 rounded-xs bg-neutral-100" />
+        <div className="h-4 w-40 rounded-xs bg-neutral-100" />
+        <div className="h-5 w-3/5 rounded-xs bg-neutral-100" />
         <div className="h-4 w-full rounded-xs bg-neutral-100" />
         <div className="mt-auto h-4 w-2/5 rounded-xs bg-neutral-100" />
       </div>

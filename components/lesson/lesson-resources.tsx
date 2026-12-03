@@ -44,11 +44,11 @@ export function LessonResources({ resources, lessonSlug }: LessonResourcesProps)
 
   return (
     <section aria-labelledby="lesson-resources">
-      <h2 id="lesson-resources" className="text-heading-3 text-neutral-900">
+      <h2 id="lesson-resources" className="text-[15px] leading-6 font-medium text-neutral-900">
         Resources
       </h2>
 
-      <ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {linkable.map((resource) => {
           const Icon = icons[resource.type ?? "link"] ?? FileText;
 
@@ -65,26 +65,22 @@ export function LessonResources({ resources, lessonSlug }: LessonResourcesProps)
                     resource_title: resource.title,
                   })
                 }
-                className="flex h-full flex-col gap-3 rounded-none border border-neutral-900 bg-surface p-5 transition-colors hover:bg-primary-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                className="flex h-full flex-col gap-3 rounded-md border border-neutral-200 bg-surface p-4 transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
               >
                 <span className="flex items-start gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-none bg-primary-100 text-primary-500">
-                    <Icon className="size-4" strokeWidth={2} aria-hidden />
-                  </span>
-                  <span className="min-w-0 text-[14px] leading-5 font-semibold text-neutral-900">
+                  <Icon className="mt-0.5 size-4 shrink-0 text-neutral-500" strokeWidth={1.5} aria-hidden />
+                  <span className="min-w-0 text-[13px] leading-5 font-medium text-neutral-900">
                     {resource.title}
                   </span>
-                </span>
-
-                <span className="flex items-end justify-between gap-3">
-                  <span className="min-w-0 text-[13px] leading-5 text-neutral-500">
-                    {resource.description}
-                  </span>
                   <ExternalLink
-                    className="size-4 shrink-0 text-neutral-500"
-                    strokeWidth={2}
+                    className="ml-auto size-3.5 shrink-0 text-neutral-400"
+                    strokeWidth={1.5}
                     aria-hidden
                   />
+                </span>
+
+                <span className="text-[13px] leading-5 text-neutral-500">
+                  {resource.description}
                 </span>
               </a>
             </li>

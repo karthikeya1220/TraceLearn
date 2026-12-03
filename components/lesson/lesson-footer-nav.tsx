@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Circle } from "lucide-react";
+import { CheckCircle2, Circle } from "lucide-react";
 import posthog from "posthog-js";
 import type { CurriculumLesson } from "@/components/lesson/lesson-curriculum";
 import { LessonFooterNavLink } from "@/components/lesson/lesson-footer-nav-link";
+import { useLearnerProgress } from "@/components/progress/progress-provider";
 import { buttonClasses } from "@/components/ui/button";
 import { formatDuration } from "@/lib/format";
 import { lessonHref } from "@/lib/routes";
@@ -18,21 +19,23 @@ interface LessonFooterNavProps {
   className?: string;
 }
 
-/** Moves through the curriculum in order: the lesson before and after this one, plus completion toggle. */
+/** Moves through the curriculum in order, with the one completion control for the page. */
 export function LessonFooterNav({
   previous,
   next,
   currentLessonSlug,
   className,
 }: LessonFooterNavProps) {
-  const [completed, setCompleted] = useState(false);
+  const { isCompleted, toggleCompleted, isLoading } = useLearnerProgress();
+  const completed = isCompleted(currentLessonSlug);
+  const [pending, setPending] = useState(false);
 
-  const toggleComplete = () => {
-    const nextState = !completed;
-    setCompleted(nextState);
-    posthog.capture("lesson_completion_toggled", {
+  const toggleComplete = async () => {
+    setPending(true);
+    await toggleCompleted(currentLessonSlug);
+    setPending(false);
+    posthog.capture(completed ? "lesson_marked_incomplete" : "lesson_completed", {
       lesson_slug: currentLessonSlug,
-      completed: nextState,
     });
   };
 
@@ -40,30 +43,29 @@ export function LessonFooterNav({
     <nav
       aria-label="Lesson navigation"
       className={cn(
-        "flex flex-col justify-between gap-4 border-t border-neutral-900 bg-surface px-6 py-5 sm:flex-row sm:items-center sm:gap-6 sm:px-8",
+        "flex flex-col justify-between gap-4 border-t border-neutral-200 bg-surface px-6 py-4 sm:flex-row sm:items-center sm:gap-6 sm:px-8",
         className,
       )}
     >
       {previous?.slug ? (
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
           <LessonFooterNavLink
             href={lessonHref(previous.slug)}
             fromLessonSlug={currentLessonSlug}
             toLessonSlug={previous.slug}
             direction="previous"
             className={buttonClasses({
-              variant: "tertiary",
-              className: "h-12 shrink-0 px-5 text-[15px]",
+              variant: "secondary",
+              className: "h-10 w-full shrink-0 px-4 sm:w-auto",
             })}
           >
-            <ArrowLeft className="size-4" strokeWidth={2} aria-hidden />
-            Previous Lesson
+            Previous lesson
           </LessonFooterNavLink>
           <span className="hidden min-w-0 lg:block">
-            <span className="block truncate text-[14px] leading-5 text-neutral-900">
+            <span className="block truncate text-[13px] leading-5 text-neutral-900">
               {previous.title}
             </span>
-            <span className="block text-[13px] leading-5 text-neutral-500">
+            <span className="block text-[12px] leading-4 tabular-nums text-neutral-500">
               {formatDuration(previous.duration)}
             </span>
           </span>
@@ -72,40 +74,38 @@ export function LessonFooterNav({
         <div className="hidden sm:block" />
       )}
 
-      {/* Completion Toggle */}
-      <div className="flex justify-center">
-        <button
-          type="button"
-          onClick={toggleComplete}
-          aria-pressed={completed}
-          className={cn(
-            "flex h-12 items-center gap-2.5 rounded-none border px-5 text-[14px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
-            completed
-              ? "border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
-              : "border-neutral-900 bg-surface text-neutral-900 hover:bg-neutral-100",
-          )}
-        >
-          {completed ? (
-            <>
-              <CheckCircle2 className="size-5 text-emerald-600" strokeWidth={2} aria-hidden />
-              <span>Completed</span>
-            </>
-          ) : (
-            <>
-              <Circle className="size-5 text-neutral-400" strokeWidth={2} aria-hidden />
-              <span>Mark as Complete</span>
-            </>
-          )}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={toggleComplete}
+        disabled={isLoading || pending}
+        aria-pressed={completed}
+        className={cn(
+          "mx-auto flex h-10 w-full items-center justify-center gap-2 rounded-md border px-4 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed sm:w-auto",
+          completed
+            ? "border-success/30 bg-success/5 text-success hover:bg-success/10"
+            : "border-neutral-300 bg-surface text-neutral-700 hover:border-neutral-400 hover:text-neutral-900",
+        )}
+      >
+        {completed ? (
+          <>
+            <CheckCircle2 className="size-4 text-success" strokeWidth={1.5} aria-hidden />
+            Completed
+          </>
+        ) : (
+          <>
+            <Circle className="size-4 text-neutral-400" strokeWidth={1.5} aria-hidden />
+            Mark as complete
+          </>
+        )}
+      </button>
 
       {next?.slug ? (
-        <div className="flex items-center gap-5 sm:justify-end">
+        <div className="flex items-center gap-4 sm:justify-end">
           <span className="hidden min-w-0 text-right lg:block">
-            <span className="block truncate text-[14px] leading-5 text-neutral-900">
+            <span className="block truncate text-[13px] leading-5 text-neutral-900">
               {next.title}
             </span>
-            <span className="block text-[13px] leading-5 text-neutral-500">
+            <span className="block text-[12px] leading-4 tabular-nums text-neutral-500">
               {formatDuration(next.duration)}
             </span>
           </span>
@@ -114,15 +114,9 @@ export function LessonFooterNav({
             fromLessonSlug={currentLessonSlug}
             toLessonSlug={next.slug}
             direction="next"
-            className={buttonClasses({
-              className: cn(
-                "h-12 shrink-0 px-5 text-[15px]",
-                completed && "bg-primary-500 ring-2 ring-primary-500 ring-offset-2",
-              ),
-            })}
+            className={buttonClasses({ className: "h-10 w-full shrink-0 px-4 sm:w-auto" })}
           >
-            Next Lesson
-            <ArrowRight className="size-4" strokeWidth={2} aria-hidden />
+            Next lesson
           </LessonFooterNavLink>
         </div>
       ) : (

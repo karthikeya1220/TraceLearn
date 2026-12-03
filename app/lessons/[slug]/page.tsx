@@ -106,15 +106,15 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/l
             courseImageAlt={course.coverImage?.alt ?? course.title ?? ""}
             modules={curriculum.modules}
             percentComplete={0}
-            className="border-b border-neutral-900 lg:w-69.5 lg:shrink-0 lg:border-r lg:border-b-0"
+            className="border-b border-neutral-200 lg:w-70 lg:shrink-0 lg:border-r lg:border-b-0"
           />
         )}
 
         <main className="flex min-w-0 flex-1 flex-col">
-          <div className="flex flex-col gap-8 px-6 pt-8 pb-10 sm:px-8">
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-7 px-6 pt-8 pb-12 sm:px-8">
             <Breadcrumbs
               items={[
-                { label: "All Courses", href: coursesHref },
+                { label: "All courses", href: coursesHref },
                 ...(course?.title
                   ? [
                       {
@@ -122,9 +122,6 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/l
                         href: course.slug ? courseHref(course.slug) : undefined,
                       },
                     ]
-                  : []),
-                ...(curriculum.currentModule?.title
-                  ? [{ label: curriculum.currentModule.title }]
                   : []),
                 { label: lesson.title ?? "Lesson" },
               ]}

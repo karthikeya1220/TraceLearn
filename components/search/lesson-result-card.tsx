@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronRight, ExternalLink, FileText } from "lucide-react";
+import { ChevronRight, ExternalLink, FileText } from "lucide-react";
 import { ResultCard } from "@/components/search/result-card";
 import type { SearchResultContext } from "@/lib/analytics/search-result-context";
 import type { LessonSearchResult } from "@/lib/search/types";
@@ -32,41 +32,33 @@ export function LessonResultCard({
       title={result.lessonTitle}
       description={result.reason}
       media={
-        // 16:9 of the 276px column is the floor, not the ceiling: the panel matches a video
+        // 16:9 of the 260px column is the floor, not the ceiling: the panel matches a video
         // thumbnail's height when the key points are short and grows rather than clipping them
         // when they are not.
-        <div className="relative flex w-full flex-col gap-3 rounded-none border border-neutral-200 bg-neutral-50 p-4 sm:min-h-39">
-          <FileText className="size-6 shrink-0 text-neutral-500" strokeWidth={1.75} aria-hidden />
+        <div className="flex w-full flex-col gap-3 rounded-md border border-neutral-200 bg-neutral-50 p-4 sm:min-h-37">
+          <FileText className="size-4 shrink-0 text-neutral-500" strokeWidth={1.5} aria-hidden />
 
           {keyPoints.length > 0 && (
-            <ul className="flex min-w-0 flex-col gap-1.5 pr-10">
+            <ul className="flex min-w-0 flex-col gap-1.5">
               {keyPoints.map((point) => (
                 <li
                   key={point}
-                  className="flex min-w-0 items-start gap-2 text-small leading-4.5 text-neutral-700"
+                  className="flex min-w-0 items-start gap-2 text-[12px] leading-4 text-neutral-700"
                 >
-                  <span className="mt-2 size-1 shrink-0 rounded-none bg-neutral-900" aria-hidden />
+                  <span className="mt-1.5 size-1 shrink-0 bg-neutral-400" aria-hidden />
                   <span className="line-clamp-2">{point}</span>
                 </li>
               ))}
             </ul>
           )}
-
-          {/* Presentational, like the lesson sidebar's completed state: progress is not tracked
-              yet (AGENTS.md §7). It becomes real when the progress record lands. */}
-          <CheckCircle2
-            className="absolute right-3 bottom-3 size-7 fill-neutral-700 text-neutral-50"
-            strokeWidth={2}
-            aria-hidden
-          />
         </div>
       }
       meta={<span>Module {moduleNumber(result.label)}</span>}
       action={
         <>
           View lesson
-          <ExternalLink className="size-4 shrink-0" strokeWidth={2} aria-hidden />
-          <ChevronRight className="size-4 shrink-0" strokeWidth={2} aria-hidden />
+          <ExternalLink className="size-3.5 shrink-0" strokeWidth={1.5} aria-hidden />
+          <ChevronRight className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
         </>
       }
     />
