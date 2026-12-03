@@ -22,7 +22,7 @@ export function Select({ id = "select", label = "Sort by", options, className, .
       </label>
       <select
         id={id}
-        className="h-11 w-full appearance-none rounded-none border border-neutral-900 bg-surface px-4 pr-10 text-body text-neutral-900 focus:border-primary-500 focus:outline-none"
+        className="h-11 w-full appearance-none rounded-md border border-neutral-300 bg-surface px-3 pr-9 text-body text-neutral-900 transition-colors duration-150 hover:border-neutral-400 focus:border-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/15"
         {...props}
       >
         {options.map((option) => (
@@ -32,8 +32,8 @@ export function Select({ id = "select", label = "Sort by", options, className, .
         ))}
       </select>
       <ChevronDown
-        className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-neutral-900"
-        strokeWidth={2}
+        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-neutral-500"
+        strokeWidth={1.5}
         aria-hidden
       />
     </div>

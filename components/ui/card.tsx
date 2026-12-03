@@ -6,12 +6,12 @@ interface CardProps {
   className?: string;
 }
 
-/** Shared card surface: refined border, ambient shadow, subtle micro-lift on hover. */
+/** Shared card surface: a hairline rectangle on paper, no lift, no shadow. */
 export function Card({ children, className }: CardProps) {
   return (
     <div
       className={cn(
-        "flex flex-col rounded-lg border border-neutral-200/90 bg-surface p-5 shadow-xs transition-all duration-200 hover:border-neutral-300 hover:shadow-md",
+        "flex flex-col rounded-lg border border-neutral-200 bg-surface p-5",
         className,
       )}
     >

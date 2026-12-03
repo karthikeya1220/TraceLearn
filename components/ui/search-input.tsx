@@ -9,30 +9,30 @@ interface SearchInputProps extends Omit<ComponentPropsWithoutRef<"input">, "clas
   label?: string;
   /** Keyboard hint shown on the right, e.g. "⌘ K". Pass null to hide it. */
   shortcut?: string | null;
-  /** `lg` is the hero field: taller, roomier, larger placeholder. */
+  /** `lg` is the hero field: taller, roomier. */
   size?: SearchInputSize;
   className?: string;
 }
 
 const fields: Record<SearchInputSize, string> = {
   md: "h-11 gap-3 px-4",
-  lg: "h-16 gap-4 px-6 sm:h-[88px] sm:gap-5 sm:px-10",
+  lg: "h-14 gap-4 px-5",
 };
 
 const icons: Record<SearchInputSize, string> = {
-  md: "size-5",
-  lg: "size-6",
+  md: "size-4",
+  lg: "size-5",
 };
 
 const inputs: Record<SearchInputSize, string> = {
   md: "text-body",
-  lg: "text-body-lg sm:text-[18px]",
+  lg: "text-body-lg",
 };
 
 export function SearchInput({
   id = "search",
   label = "Search",
-  placeholder = "Search anything...",
+  placeholder = "Search lessons",
   shortcut = "⌘ K",
   size = "md",
   className,
@@ -45,13 +45,13 @@ export function SearchInput({
       </label>
       <div
         className={cn(
-          "flex items-center rounded-lg border border-neutral-200 bg-surface shadow-xs transition-all duration-150 focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/20",
+          "flex items-center rounded-md border border-neutral-300 bg-surface transition-colors duration-150 focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/15",
           fields[size],
         )}
       >
         <Search
-          className={cn("shrink-0 text-neutral-400 transition-colors group-focus-within:text-primary-500", icons[size])}
-          strokeWidth={2}
+          className={cn("shrink-0 text-neutral-500", icons[size])}
+          strokeWidth={1.5}
           aria-hidden
         />
         <input
@@ -67,8 +67,7 @@ export function SearchInput({
         {shortcut && (
           <kbd
             className={cn(
-              "hidden shrink-0 rounded-none border border-neutral-900 font-sans text-neutral-700 sm:block",
-              size === "lg" ? "px-3 py-2 text-[14px] leading-5" : "px-2 py-1 text-[12px] leading-4",
+              "hidden shrink-0 rounded-sm border border-neutral-200 bg-neutral-50 px-2 py-1 font-sans text-[11px] leading-4 text-neutral-500 sm:block",
             )}
           >
             {shortcut}

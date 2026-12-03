@@ -44,7 +44,9 @@ export function ProgressProvider({
   const { isSignedIn } = useUser();
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set(initialCompleted));
   const [lastPlayedLesson, setLastPlayedLesson] = useState<LastPlayedLesson | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  // Only a signed-in learner has remote progress to wait for; signed out, the control is usable
+  // immediately and local toggles simply are not persisted.
+  const [isRemoteLoading, setIsRemoteLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
@@ -62,7 +64,7 @@ export function ProgressProvider({
       })
       .catch(() => {})
       .finally(() => {
-        if (isMounted) setIsLoading(false);
+        if (isMounted) setIsRemoteLoading(false);
       });
 
     return () => {
@@ -132,7 +134,7 @@ export function ProgressProvider({
       value={{
         completedLessons,
         lastPlayedLesson,
-        isLoading,
+        isLoading: isSignedIn === undefined ? true : isSignedIn ? isRemoteLoading : false,
         isCompleted,
         toggleCompleted,
         updateLastPlayed,

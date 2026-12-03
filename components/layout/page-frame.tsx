@@ -9,13 +9,13 @@ interface PageFrameProps {
 }
 
 /**
- * The framed page column: a fixed-width sheet of paper centred in the viewport, with a
- * 1px ink rule on both edges. Flat — no stripes, no texture. Separation is rules only.
+ * The framed page column: a sheet of paper centred in the viewport, with a
+ * hairline rule at each edge once the viewport is wider than the sheet.
  */
 export function PageFrame({ children, showFooter = true, className }: PageFrameProps) {
   return (
     <div className={cn("flex flex-1 justify-center bg-canvas", className)}>
-      <div className="flex min-h-screen w-full max-w-360 flex-col bg-canvas min-[1441px]:border-x min-[1441px]:border-neutral-900">
+      <div className="flex min-h-screen w-full max-w-6xl flex-col bg-canvas min-[1216px]:border-x min-[1216px]:border-neutral-200">
         {children}
         {showFooter && <SiteFooter />}
       </div>

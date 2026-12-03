@@ -34,7 +34,7 @@ function pageItems(currentPage: number, totalPages: number): Array<number | "ell
 }
 
 const cell =
-  "inline-flex size-9 items-center justify-center rounded-sm text-body tabular-nums transition-colors " +
+  "inline-flex size-9 items-center justify-center rounded-sm text-body tabular-nums transition-colors duration-150 " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2";
 
 export function Pagination({ currentPage, totalPages, buildHref, className }: PaginationProps) {
@@ -43,18 +43,18 @@ export function Pagination({ currentPage, totalPages, buildHref, className }: Pa
   const hasNext = currentPage < totalPages;
 
   return (
-    <nav aria-label="Pagination" className={cn("flex items-center gap-2", className)}>
+    <nav aria-label="Pagination" className={cn("flex items-center gap-1", className)}>
       {hasPrevious ? (
         <Link
           href={buildHref(currentPage - 1)}
           aria-label="Previous page"
-          className={cn(cell, "text-neutral-700 hover:bg-neutral-100")}
+          className={cn(cell, "text-neutral-600 hover:bg-neutral-100")}
         >
-          <ChevronLeft className="size-4" strokeWidth={2} aria-hidden />
+          <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
         </Link>
       ) : (
         <span aria-hidden className={cn(cell, "text-neutral-300")}>
-          <ChevronLeft className="size-4" strokeWidth={2} />
+          <ChevronLeft className="size-4" strokeWidth={1.5} />
         </span>
       )}
 
@@ -71,8 +71,8 @@ export function Pagination({ currentPage, totalPages, buildHref, className }: Pa
             className={cn(
               cell,
               item === currentPage
-                ? "bg-primary-500 font-semibold text-white"
-                : "text-neutral-700 hover:bg-neutral-100",
+                ? "bg-neutral-100 font-medium text-neutral-900"
+                : "text-neutral-600 hover:bg-neutral-100",
             )}
           >
             {item}
@@ -84,13 +84,13 @@ export function Pagination({ currentPage, totalPages, buildHref, className }: Pa
         <Link
           href={buildHref(currentPage + 1)}
           aria-label="Next page"
-          className={cn(cell, "text-neutral-700 hover:bg-neutral-100")}
+          className={cn(cell, "text-neutral-600 hover:bg-neutral-100")}
         >
-          <ChevronRight className="size-4" strokeWidth={2} aria-hidden />
+          <ChevronRight className="size-4" strokeWidth={1.5} aria-hidden />
         </Link>
       ) : (
         <span aria-hidden className={cn(cell, "text-neutral-300")}>
-          <ChevronRight className="size-4" strokeWidth={2} />
+          <ChevronRight className="size-4" strokeWidth={1.5} />
         </span>
       )}
     </nav>
