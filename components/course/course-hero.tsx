@@ -31,7 +31,7 @@ export function CourseHero({ course, continueHref }: CourseHeroProps) {
   if (students) meta.push({ icon: Users, label: `${students} students` });
 
   return (
-    <div className="flex flex-col gap-8 lg:flex-row lg:gap-15">
+    <div className="flex flex-col gap-8 lg:flex-row lg:gap-14">
       {course.coverImage?.asset && (
         <Image
           src={urlFor(course.coverImage).width(560).height(656).fit("crop").url()}
@@ -39,68 +39,60 @@ export function CourseHero({ course, continueHref }: CourseHeroProps) {
           width={280}
           height={328}
           priority
-          className="h-[328px] w-full max-w-[280px] shrink-0 rounded-none border border-neutral-900 object-cover"
+          className="h-[328px] w-full max-w-[280px] shrink-0 rounded-lg border border-neutral-200 object-cover"
         />
       )}
 
       <div className="min-w-0 flex-1">
         {course.popular && <Badge variant="popular">Popular</Badge>}
 
-        <h1 className="mt-8 text-heading-1 text-neutral-900 sm:text-display-2 lg:text-display-1">
+        <h1 className="mt-4 text-heading-1 text-neutral-900 sm:text-display-2 lg:text-display-1">
           {course.title}
         </h1>
 
         {course.summary && (
-          <p className="mt-6 max-w-[46ch] text-body-lg text-neutral-700">{course.summary}</p>
+          <p className="mt-4 max-w-[52ch] text-body-lg text-neutral-600">{course.summary}</p>
         )}
 
         {instructor && instructor.name && instructor.slug && (
-          <div className="mt-6 flex items-center gap-3">
-            <Link
-              href={instructorHref(instructor.slug)}
-              className="group flex items-center gap-3 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
-            >
-              {instructor.photo?.asset ? (
-                <Image
-                  src={urlFor(instructor.photo).width(72).height(72).fit("crop").url()}
-                  alt={instructor.name}
-                  width={36}
-                  height={36}
-                  className="size-9 rounded-full border border-neutral-900 object-cover"
-                />
-              ) : (
-                <span className="flex size-9 items-center justify-center rounded-full bg-neutral-900 text-[14px] font-bold text-white">
-                  {instructor.name.charAt(0)}
-                </span>
-              )}
-              <div className="flex flex-col">
-                <span className="text-[12px] font-medium text-neutral-500">Taught by</span>
-                <span className="text-body font-semibold text-neutral-900 group-hover:text-primary-500">
-                  {instructor.name}
-                </span>
-              </div>
-            </Link>
-          </div>
+          <Link
+            href={instructorHref(instructor.slug)}
+            className="mt-6 inline-flex items-center gap-3 rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+          >
+            {instructor.photo?.asset ? (
+              <Image
+                src={urlFor(instructor.photo).width(72).height(72).fit("crop").url()}
+                alt=""
+                width={32}
+                height={32}
+                className="size-8 rounded-full border border-neutral-200 object-cover"
+              />
+            ) : (
+              <span className="flex size-8 items-center justify-center rounded-full bg-neutral-100 text-[12px] font-medium text-neutral-700">
+                {instructor.name.charAt(0)}
+              </span>
+            )}
+            <span className="text-body text-neutral-600">
+              Taught by <span className="text-neutral-900">{instructor.name}</span>
+            </span>
+          </Link>
         )}
 
         {meta.length > 0 && (
-          <ul className="mt-9 flex flex-wrap items-center gap-x-9 gap-y-3">
+          <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
             {meta.map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="inline-flex items-center gap-2 text-[14px] leading-5 whitespace-nowrap tabular-nums text-neutral-700"
+                className="inline-flex items-center gap-1.5 text-[13px] leading-5 whitespace-nowrap tabular-nums text-neutral-600"
               >
-                <Icon className="size-4 shrink-0" strokeWidth={2} aria-hidden />
+                <Icon className="size-3.5 shrink-0 text-neutral-400" strokeWidth={1.5} aria-hidden />
                 {label}
               </li>
             ))}
           </ul>
         )}
 
-        <CourseHeroActions
-          continueHref={continueHref}
-          courseSlug={course.slug ?? ""}
-        />
+        <CourseHeroActions continueHref={continueHref} courseSlug={course.slug ?? ""} />
       </div>
     </div>
   );

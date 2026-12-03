@@ -5,7 +5,7 @@ import { ChevronDown, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import posthog from "posthog-js";
 import type { COURSE_BY_SLUG_QUERY_RESULT } from "@/sanity.types";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { formatDuration, lessonLabel, pluralize } from "@/lib/format";
 import { lessonHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -50,17 +50,16 @@ export function CourseContent({ modules, durationSeconds }: CourseContentProps) 
     <section aria-labelledby="course-content">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h2 id="course-content" className="text-heading-1 text-neutral-900">
-          Course Content
+          Course content
         </h2>
         <p className="text-[13px] leading-5 tabular-nums text-neutral-500">
           {pluralize(modules.length, "module")}
-          {duration && <span aria-hidden> &nbsp;•&nbsp; </span>}
+          {duration && <span aria-hidden> · </span>}
           {duration}
         </p>
       </div>
 
-      {/* The toggle straddles the panel's bottom border, so the panel keeps clearance for it. */}
-      <ul className={cn("mt-6 overflow-hidden rounded-lg border border-neutral-200/90 bg-surface shadow-xs", isTruncated && "pb-4")}>
+      <ul className="mt-6 overflow-hidden rounded-lg border border-neutral-200 bg-surface">
         {visible.map((module, moduleIndex) => {
           const key = module._key;
           const isOpen = openKeys.includes(key);
@@ -69,29 +68,24 @@ export function CourseContent({ modules, durationSeconds }: CourseContentProps) 
           const contentId = `${panelId}-${key}`;
 
           return (
-            <li key={key} className="border-b border-neutral-200/80 last:border-b-0">
+            <li key={key} className="border-b border-neutral-200 last:border-b-0">
               <button
                 type="button"
                 onClick={() => toggle(key, module.title ?? null, moduleIndex)}
                 aria-expanded={isOpen}
                 aria-controls={contentId}
-                className="flex w-full items-center gap-5 px-5 py-3.5 text-left transition-colors hover:bg-neutral-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset sm:px-7"
+                className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors duration-150 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset"
               >
-                <span className="relative flex shrink-0 justify-center" aria-hidden>
-                  <span className="flex size-7 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-[12px] leading-none font-semibold tabular-nums text-neutral-800">
-                    {moduleIndex + 1}
-                  </span>
-                  {moduleIndex < visible.length - 1 && !isOpen && (
-                    <span className="absolute top-full left-1/2 h-8 w-px -translate-x-1/2 bg-neutral-200" />
-                  )}
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-sm border border-neutral-200 text-[12px] leading-none font-medium tabular-nums text-neutral-600">
+                  {moduleIndex + 1}
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] leading-5 font-semibold text-neutral-900">
+                  <span className="block text-[15px] leading-6 font-medium text-neutral-900">
                     {module.title}
                   </span>
                   {module.summary && (
-                    <span className="mt-1 block text-[13px] leading-5 text-neutral-500">
+                    <span className="mt-0.5 block text-[13px] leading-5 text-neutral-500">
                       {module.summary}
                     </span>
                   )}
@@ -105,22 +99,22 @@ export function CourseContent({ modules, durationSeconds }: CourseContentProps) 
 
                 <ChevronDown
                   className={cn(
-                    "size-4 shrink-0 text-neutral-500 transition-transform",
+                    "size-4 shrink-0 text-neutral-400 transition-transform duration-150",
                     isOpen && "rotate-180",
                   )}
-                  strokeWidth={2}
+                  strokeWidth={1.5}
                   aria-hidden
                 />
               </button>
 
               {isOpen && (
-                <ul id={contentId} className="pb-3 pl-15 sm:pl-17">
+                <ul id={contentId} className="border-t border-neutral-200 pb-3 pl-16">
                   {lessons.map((lesson, lessonIndex) => (
                     <li key={lesson._id}>
                       {lesson.slug ? (
                         <Link
                           href={lessonHref(lesson.slug)}
-                          className="flex items-center gap-4 rounded-sm py-2 pr-14 transition-colors hover:text-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 sm:pr-16"
+                          className="flex items-center gap-4 py-2.5 pr-5 transition-colors duration-150 hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset"
                           onClick={() =>
                             posthog.capture("lesson_clicked", {
                               lesson_label: lessonLabel(moduleIndex, lessonIndex),
@@ -136,7 +130,7 @@ export function CourseContent({ modules, durationSeconds }: CourseContentProps) 
                           />
                         </Link>
                       ) : (
-                        <div className="flex items-center gap-4 py-2 pr-14 sm:pr-16">
+                        <div className="flex items-center gap-4 py-2.5 pr-5">
                           <LessonRow
                             label={lessonLabel(moduleIndex, lessonIndex)}
                             title={lesson.title}
@@ -155,9 +149,10 @@ export function CourseContent({ modules, durationSeconds }: CourseContentProps) 
       </ul>
 
       {isTruncated && (
-        <div className="-mt-5.5 flex justify-center">
-          <button
+        <div className="mt-6 flex justify-center">
+          <Button
             type="button"
+            variant="secondary"
             onClick={() => {
               const next = !showAll;
               setShowAll(next);
@@ -167,15 +162,14 @@ export function CourseContent({ modules, durationSeconds }: CourseContentProps) 
               });
             }}
             aria-expanded={showAll}
-            className="inline-flex items-center gap-3 rounded-none border border-neutral-900 bg-surface px-6 py-2.5 text-[15px] leading-6 font-semibold text-neutral-900 transition-colors hover:bg-primary-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
           >
             {showAll ? "Show fewer modules" : `Show all ${modules.length} modules`}
             <ChevronDown
-              className={cn("size-4 transition-transform", showAll && "rotate-180")}
-              strokeWidth={2}
+              className={cn("size-4 transition-transform duration-150", showAll && "rotate-180")}
+              strokeWidth={1.5}
               aria-hidden
             />
-          </button>
+          </Button>
         </div>
       )}
     </section>
@@ -194,13 +188,15 @@ function LessonRow({ label, title, duration, freePreview }: LessonRowProps) {
 
   return (
     <>
-      <PlayCircle className="size-4 shrink-0 text-neutral-300" strokeWidth={2} aria-hidden />
-      <span className="shrink-0 text-[13px] leading-5 tabular-nums text-neutral-500">{label}</span>
-      <span className="min-w-0 flex-1 text-[14px] leading-5 text-neutral-700">{title}</span>
+      <PlayCircle className="size-4 shrink-0 text-neutral-300" strokeWidth={1.5} aria-hidden />
+      <span className="w-9 shrink-0 text-[12px] leading-5 tabular-nums text-neutral-500">
+        {label}
+      </span>
+      <span className="min-w-0 flex-1 text-body text-neutral-700">{title}</span>
       {freePreview && (
-        <Badge variant="lesson" className="shrink-0 whitespace-nowrap">
+        <span className="shrink-0 text-[12px] leading-4 whitespace-nowrap text-primary-500">
           Free preview
-        </Badge>
+        </span>
       )}
       {formatted && (
         <span className="shrink-0 text-[13px] leading-5 whitespace-nowrap tabular-nums text-neutral-500">

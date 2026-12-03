@@ -3,7 +3,6 @@ import { currentUser } from "@clerk/nextjs/server";
 import { PageFrame } from "@/components/layout/page-frame";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Breadcrumbs } from "@/components/nav/breadcrumbs";
-import { ChartDecoration } from "@/components/home/chart-decoration";
 import { MyLearningView } from "@/components/my-learning/my-learning-view";
 import { myLearningHref } from "@/lib/routes";
 import { CACHE_TAGS, sanityFetch } from "@/sanity/lib/fetch";
@@ -34,22 +33,22 @@ export default async function MyLearningPage() {
     <PageFrame>
       <SiteHeader activeHref={myLearningHref} />
 
-      <main className="flex flex-1 flex-col px-6 pt-11 pb-16 sm:px-12 xl:px-18 xl:pb-20">
-        <Breadcrumbs items={[{ label: "My Learning" }]} />
+      <main className="flex flex-1 flex-col px-6 pt-8 pb-16 sm:px-8">
+        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col">
+          <Breadcrumbs items={[{ label: "My learning" }]} />
 
-        <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h1 className="text-heading-1 text-neutral-900 sm:text-display-2">
-            {user?.firstName ? `Welcome back, ${user.firstName}` : "My Learning"}
-          </h1>
-          <p className="text-[13px] leading-5 text-neutral-500">
-            {user ? "Your learning dashboard & progress" : "Sign in to resume courses"}
-          </p>
+          <div className="mt-8">
+            <h1 className="text-heading-1 text-neutral-900 sm:text-display-2">My learning</h1>
+            <p className="mt-3 max-w-xl text-body-lg text-neutral-600">
+              {user
+                ? "Your courses and the lessons you have completed."
+                : "Sign in to keep your progress across devices."}
+            </p>
+          </div>
+
+          <MyLearningView user={user} courses={courses} />
         </div>
-
-        <MyLearningView user={user} courses={courses} />
       </main>
-
-      <ChartDecoration />
     </PageFrame>
   );
 }

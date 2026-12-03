@@ -20,61 +20,46 @@ export function CategoryFilter({
   activeCategory,
   totalCourses,
 }: CategoryFilterProps) {
-  const isAll = !activeCategory;
+  const items = [
+    { id: "all", title: "All", slug: null, count: totalCourses },
+    ...categories
+      .filter((category) => category.slug !== null)
+      .map((category) => ({
+        id: category._id,
+        title: category.title ?? category.slug ?? "",
+        slug: category.slug,
+        count: category.courseCount,
+      })),
+  ];
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {/* "All" Option */}
-      <Link
-        href={coursesHref}
-        className={cn(
-          "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
-          isAll
-            ? "bg-neutral-900 text-white"
-            : "border border-neutral-300 bg-surface text-neutral-700 hover:border-neutral-900 hover:bg-neutral-50",
-        )}
-      >
-        <span>All</span>
-        <span
-          className={cn(
-            "rounded-full px-1.5 py-0.2 text-[11px] tabular-nums",
-            isAll ? "bg-white/20 text-white" : "bg-neutral-200 text-neutral-600",
-          )}
-        >
-          {totalCourses}
-        </span>
-      </Link>
-
-      {/* Category Pills */}
-      {categories
-        .filter((cat) => cat.slug !== null)
-        .map((cat) => {
-          const isActive = activeCategory === cat.slug;
+    <div className="-mx-6 overflow-x-auto border-b border-neutral-200 px-6 sm:mx-0 sm:px-0">
+      <ul className="flex min-w-max items-center gap-6">
+        {items.map((item) => {
+          const isActive = item.slug === activeCategory || (!item.slug && !activeCategory);
           return (
-            <Link
-              key={cat._id}
-              href={`${coursesHref}?category=${cat.slug}`}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
-                isActive
-                  ? "bg-neutral-900 text-white"
-                  : "border border-neutral-300 bg-surface text-neutral-700 hover:border-neutral-900 hover:bg-neutral-50",
-              )}
-            >
-              <span>{cat.title}</span>
-              {cat.courseCount !== null && cat.courseCount > 0 && (
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 py-0.2 text-[11px] tabular-nums",
-                    isActive ? "bg-white/20 text-white" : "bg-neutral-200 text-neutral-600",
-                  )}
-                >
-                  {cat.courseCount}
-                </span>
-              )}
-            </Link>
+            <li key={item.id}>
+              <Link
+                href={item.slug ? `${coursesHref}?category=${item.slug}` : coursesHref}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "-mb-px flex items-center gap-2 border-b py-3 text-[14px] leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
+                  isActive
+                    ? "border-neutral-900 text-neutral-900"
+                    : "border-transparent text-neutral-500 hover:text-neutral-900",
+                )}
+              >
+                {item.title}
+                {typeof item.count === "number" && item.count > 0 && (
+                  <span className="text-[12px] leading-4 tabular-nums text-neutral-400">
+                    {item.count}
+                  </span>
+                )}
+              </Link>
+            </li>
           );
         })}
+      </ul>
     </div>
   );
 }

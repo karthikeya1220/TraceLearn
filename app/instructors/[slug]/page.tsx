@@ -60,38 +60,40 @@ export default async function InstructorPage({ params }: InstructorPageProps) {
     <PageFrame>
       <SiteHeader activeHref={coursesHref} />
 
-      <main className="flex flex-1 flex-col px-6 pt-11 pb-16 sm:px-12 xl:px-18 xl:pb-20">
-        <Breadcrumbs
-          items={[
-            { label: "All Courses", href: coursesHref },
-            { label: instructor.name ?? "Instructor" },
-          ]}
-        />
-
-        <div className="mt-10">
-          <InstructorHero instructor={instructor} />
-        </div>
-
-        <div className="mt-14 border-t border-neutral-200 pt-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 className="text-heading-2 text-neutral-900">
-              Courses by {instructor.name}
-            </h2>
-            {courses.length > 0 && (
-              <p className="text-[13px] leading-5 tabular-nums text-neutral-500">
-                {pluralize(courses.length, "course")}
-              </p>
-            )}
-          </div>
+      <main className="flex flex-1 flex-col px-6 pt-8 pb-16 sm:px-8">
+        <div className="mx-auto w-full max-w-5xl">
+          <Breadcrumbs
+            items={[
+              { label: "All courses", href: coursesHref },
+              { label: instructor.name ?? "Instructor" },
+            ]}
+          />
 
           <div className="mt-8">
-            {courses.length > 0 ? (
-              <CourseGrid courses={courses} />
-            ) : (
-              <p className="text-body-lg text-neutral-500">
-                No courses published by this instructor yet.
-              </p>
-            )}
+            <InstructorHero instructor={instructor} />
+          </div>
+
+          <div className="mt-14 border-t border-neutral-200 pt-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              <h2 className="text-heading-1 text-neutral-900">
+                Courses by {instructor.name}
+              </h2>
+              {courses.length > 0 && (
+                <p className="text-[13px] leading-5 tabular-nums text-neutral-500">
+                  {pluralize(courses.length, "course")}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-8">
+              {courses.length > 0 ? (
+                <CourseGrid courses={courses} />
+              ) : (
+                <p className="text-body-lg text-neutral-600">
+                  No courses published by this instructor yet.
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </main>

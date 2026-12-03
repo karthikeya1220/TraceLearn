@@ -72,33 +72,35 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
         }}
       />
 
-      <main className="relative flex flex-1 flex-col px-6 pt-11 pb-8 sm:px-12 xl:px-18">
-        <Breadcrumbs
-          items={[
-            { label: "All Courses", href: coursesHref },
-            { label: course.title ?? "Course" },
-          ]}
-        />
+      <main className="relative flex flex-1 flex-col px-6 pt-8 pb-8 sm:px-8">
+        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col">
+          <Breadcrumbs
+            items={[
+              { label: "All courses", href: coursesHref },
+              { label: course.title ?? "Course" },
+            ]}
+          />
 
-        <div className="mt-10 flex flex-col gap-14">
-          <CourseHero course={course} continueHref={continueHref} />
+          <div className="mt-8 flex flex-col gap-12">
+            <CourseHero course={course} continueHref={continueHref} />
 
-          {outcomes.length > 0 && <LearningOutcomes outcomes={outcomes} />}
+            {outcomes.length > 0 && <LearningOutcomes outcomes={outcomes} />}
 
-          {modules.length > 0 && (
-            <CourseContent modules={modules} durationSeconds={course.durationSeconds} />
-          )}
+            {modules.length > 0 && (
+              <CourseContent modules={modules} durationSeconds={course.durationSeconds} />
+            )}
+          </div>
+
+          <CourseProgressBar
+            continueHref={continueHref}
+            courseSlug={slug}
+            lessonSlugs={modules
+              .flatMap((module) => module.lessons ?? [])
+              .map((lesson) => lesson.slug)
+              .filter((slug): slug is string => typeof slug === "string")}
+            className="mt-12"
+          />
         </div>
-
-        <CourseProgressBar
-          continueHref={continueHref}
-          courseSlug={slug}
-          lessonSlugs={modules
-            .flatMap((module) => module.lessons ?? [])
-            .map((lesson) => lesson.slug)
-            .filter((slug): slug is string => typeof slug === "string")}
-          className="mt-14"
-        />
       </main>
 
       <ChartDecoration />

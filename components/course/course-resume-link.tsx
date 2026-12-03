@@ -40,8 +40,8 @@ export function CourseResumeLink({
         })
       }
     >
-      Continue Learning
-      <ArrowRight className="size-5" strokeWidth={2} aria-hidden />
+      Continue learning
+      <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
     </Link>
   );
 }
